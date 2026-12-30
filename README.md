@@ -41,9 +41,9 @@
 | `docs/extensibility.md` | Сколько дописывать и риск лицензии |
 | `docs/migration.md` | Переход с Dramatiq и обратный путь |
 | `docs/index.md` | Как пустой воркер узнаёт о задаче: Diátaxis, трейсы, Dramatiq 1.18 |
-| `docs/reference/restate-cloud.md` | Restate Cloud: тарифы, стыковка, локальный прогон runtime 1.8.2 |
+| `docs/reference/restate-self-hosted.md` | Self-hosted Restate: HTTP/2 Bidirectional Stream и HTTP/1.1 Request/Response |
 | `results/` | JSON прогонов, включая `results/kind/rollout.json` и `results/traces/` |
-| `results/restate/` | Локальный прогон Restate. Аккаунт Cloud не открывался |
+| `results/restate/h2/`, `results/restate/h11/` | Self-hosted Restate на Hypercorn/HTTP2 и Uvicorn/HTTP1.1 |
 
 ## Как воркер ждёт задачу
 

@@ -20,8 +20,10 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "results" / "restate"
-BENCH = Path(os.environ.get("RESTATE_BENCH_DIR", "/tmp/restate-bench"))
+SERVE = os.environ.get("RESTATE_SERVE", "h2")
+RUN_ID = os.environ.get("RESTATE_RUN_ID", str(int(time.time())))
+RESULTS = ROOT / "results" / "restate" / SERVE
+BENCH = Path(os.environ.get("RESTATE_BENCH_DIR", f"/tmp/restate-bench-{SERVE}"))
 INGRESS = os.environ.get("RESTATE_INGRESS", "http://127.0.0.1:8080")
 ADMIN = os.environ.get("RESTATE_ADMIN", "http://127.0.0.1:9070")
 SERVICE = "http://127.0.0.1:9080"
@@ -55,8 +57,22 @@ def start_service() -> subprocess.Popen:
     env = os.environ.copy()
     env["RESTATE_BENCH_DIR"] = str(BENCH)
     log = open(RESULTS / "service.log", "ab")
+    if SERVE == "h11":
+        cmd = [
+            PYTHON,
+            "-m",
+            "uvicorn",
+            "research.restate.service:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "9080",
+        ]
+        env["PYTHONPATH"] = str(ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    else:
+        cmd = [PYTHON, str(Path(__file__).with_name("service.py"))]
     proc = subprocess.Popen(
-        [PYTHON, str(Path(__file__).with_name("service.py"))],
+        cmd,
         cwd=str(ROOT),
         env=env,
         stdout=log,
@@ -87,8 +103,11 @@ def stop_service(proc: subprocess.Popen) -> None:
 
 def register() -> dict:
     cli = os.environ.get("RESTATE_CLI", "restate")
+    cmd = [cli, "deployments", "register", SERVICE, "--force", "--yes"]
+    if SERVE == "h11":
+        cmd.append("--use-http1.1")
     proc = subprocess.run(
-        [cli, "deployments", "register", SERVICE, "--force", "--yes"],
+        cmd,
         check=False,
         capture_output=True,
         text=True,
@@ -202,13 +221,15 @@ async def scenario_smoke() -> dict:
 
 async def scenario_idempotency() -> dict:
     before = len(lines("record.jsonl"))
-    first = await call("record", "same", idempotency_key="k1")
-    second = await call("record", "same", idempotency_key="k1")
+    key = f"k1-{SERVE}-{RUN_ID}"
+    first = await call("record", "same", idempotency_key=key)
+    second = await call("record", "same", idempotency_key=key)
     after_same = len(lines("record.jsonl"))
     third = await call("record", "other")
     fourth = await call("record", "other")
     after_plain = len(lines("record.jsonl"))
     return {
+        "idempotency_key": key,
         "keyed_results": [first, second],
         "keyed_writes": after_same - before,
         "plain_results": [third, fourth],
@@ -344,7 +365,8 @@ async def scenario_vo() -> dict:
     if path.exists():
         path.unlink()
     t0 = time.perf_counter()
-    results = await asyncio.gather(object_add("acct", 1), object_add("acct", 1))
+    key = f"acct-{SERVE}-{RUN_ID}"
+    results = await asyncio.gather(object_add(key, 1), object_add(key, 1))
     rows = lines("vo.jsonl")
     overlap = False
     if len(rows) == 2:
@@ -378,7 +400,7 @@ async def scenario_short_timeout() -> dict:
     if path.exists():
         path.unlink()
     invocation_id = await send("longBlock", 8)
-    deadline = time.time() + 25
+    deadline = time.time() + 45
     status = None
     while time.time() < deadline:
         body = sql(f"select status, completion_result from sys_invocation where id = '{invocation_id}'")
@@ -451,10 +473,19 @@ async def main() -> None:
         stop_service(proc)
         raise SystemExit(f"register failed: {registered}")
 
+    listed = subprocess.run(
+        [os.environ.get("RESTATE_CLI", "restate"), "deployments", "list"],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
     summary: dict = {
-        "server": "local restate-server, not Restate Cloud",
+        "server": "self-hosted restate-server",
+        "run_id": RUN_ID,
+        "serve": SERVE,
         "ingress": INGRESS,
         "admin": ADMIN,
+        "deployments": listed.stdout,
     }
     try:
         summary["smoke"] = await scenario_smoke()

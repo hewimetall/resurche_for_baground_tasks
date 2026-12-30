@@ -1,0 +1,71 @@
+[2026-12-30 10:58:14 +0000] [4093] [WARNING] ASGI Framework Lifespan error, continuing without Lifespan support
+[2026-12-30 10:58:14 +0000] [4093] [INFO] Running on http://127.0.0.1:9080 (CTRL + C to quit)
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('first attempt')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: first attempt
+
+Related command: run [attempt]
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+[2026-12-30 10:58:25 +0000] [4109] [WARNING] ASGI Framework Lifespan error, continuing without Lifespan support
+[2026-12-30 10:58:25 +0000] [4109] [INFO] Running on http://127.0.0.1:9080 (CTRL + C to quit)
+[2026-12-30 10:58:33 +0000] [4119] [WARNING] ASGI Framework Lifespan error, continuing without Lifespan support
+[2026-12-30 10:58:33 +0000] [4119] [INFO] Running on http://127.0.0.1:9080 (CTRL + C to quit)

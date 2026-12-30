@@ -1,0 +1,10 @@
+{
+  "sdk_error": "HttpError: HTTP 400: Bad Request",
+  "sdk_invocation_id": null,
+  "raw_ms_status": 400,
+  "raw_ms_body": {
+    "code": 400,
+    "message": "bad delay query parameter, must be a ISO8601 duration: failed to parse input in the \"friendly\" duration format: expected to find unit designator suffix (e.g., `years` or `secs`) after parsing integer",
+    "source": "ingress"
+  }
+}

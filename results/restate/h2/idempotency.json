@@ -1,0 +1,13 @@
+{
+  "idempotency_key": "k1-h2-1798628294",
+  "keyed_results": [
+    "same",
+    "same"
+  ],
+  "keyed_writes": 1,
+  "plain_results": [
+    "other",
+    "other"
+  ],
+  "plain_writes": 2
+}

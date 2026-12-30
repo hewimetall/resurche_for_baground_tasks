@@ -1,0 +1,19 @@
+{
+  "bytes": 458787,
+  "metric_names": 318,
+  "has_ingress": true,
+  "sample": [
+    "restate_bifrost_replicatedloglet_enqueued_records_bytes_total",
+    "restate_bifrost_replicatedloglet_enqueued_records_total",
+    "restate_bifrost_replicatedloglet_read_record_cache_filtered_total",
+    "restate_bifrost_replicatedloglet_read_record_cache_hit_total",
+    "restate_bifrost_replicatedloglet_read_record_total",
+    "restate_bifrost_sequencer_append_duration_seconds",
+    "restate_bifrost_sequencer_append_duration_seconds_count",
+    "restate_bifrost_sequencer_append_duration_seconds_sum",
+    "restate_bifrost_sequencer_append_wave_duration_seconds",
+    "restate_bifrost_sequencer_append_wave_duration_seconds_count",
+    "restate_bifrost_sequencer_append_wave_duration_seconds_sum",
+    "restate_bifrost_sequencer_append_waves"
+  ]
+}
