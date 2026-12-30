@@ -1,0 +1,17 @@
+{
+  "invocation_id": "inv_12xLY43gNZ2x5WZActKKaC6giwzwq50fWb",
+  "cancel_http": 202,
+  "elapsed_s": 0.04,
+  "status": {
+    "status": "completed",
+    "completion_result": "failure"
+  },
+  "hold_log": [
+    {
+      "t": 1798625552.9658523,
+      "phase": "start",
+      "seconds": 20,
+      "pid": 3234
+    }
+  ]
+}

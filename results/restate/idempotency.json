@@ -1,0 +1,12 @@
+{
+  "keyed_results": [
+    "same",
+    "same"
+  ],
+  "keyed_writes": 1,
+  "plain_results": [
+    "other",
+    "other"
+  ],
+  "plain_writes": 2
+}

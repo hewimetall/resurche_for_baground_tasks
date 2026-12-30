@@ -1,0 +1,72 @@
+{
+  "source": "https://restate.dev/pricing",
+  "extracted_from": "page script /_next/static/chunks/3tjwuxt-e24rp.js",
+  "fetched": "2026-12-30",
+  "plans": [
+    {
+      "name": "Free",
+      "monthly_usd": 0,
+      "included_actions": 100000,
+      "throughput_per_s": 10,
+      "burst_per_s": 100,
+      "storage_gb": 1,
+      "history": "1 day",
+      "sla": "best effort"
+    },
+    {
+      "name": "Starter",
+      "monthly_usd": 75,
+      "included_actions": 5000000,
+      "extra_per_million_usd": 25,
+      "throughput_per_s": 50,
+      "burst_per_s": 500,
+      "storage_gb": 5,
+      "history": "3 days",
+      "sla": "99.9%"
+    },
+    {
+      "name": "Business",
+      "monthly_usd": 300,
+      "included_actions": 20000000,
+      "extra_per_million_usd": 25,
+      "throughput_per_s": 200,
+      "burst_per_s": 1000,
+      "storage_gb": 20,
+      "history": "7 days",
+      "sla": "99.9%",
+      "hipaa_usd": 300,
+      "multi_az_usd": 200,
+      "otel": true
+    },
+    {
+      "name": "Premium",
+      "monthly_usd": 1000,
+      "included_actions": 50000000,
+      "extra_per_million_usd": 15,
+      "throughput_per_s": 500,
+      "burst_per_s": 2000,
+      "storage_gb": 50,
+      "history": "30 days",
+      "sla": "99.9%, 99.99% with multi-AZ",
+      "hipaa_usd": 300,
+      "multi_az_usd": 500,
+      "sso": true
+    },
+    {
+      "name": "Enterprise",
+      "monthly_usd": null,
+      "sla": "99.99%"
+    }
+  ],
+  "storage_overage_usd_per_gb_month": 0.5,
+  "premium_volume": {
+    "50M-100M": 15,
+    "100M-200M": 10,
+    "200M+": "contact"
+  },
+  "byoc_platform_fee_usd": {
+    "Production": 3000,
+    "Mission Critical": 5000
+  },
+  "action_formula": "calls * (2 + avg intermediate actions); payload actions count one per started 64 KiB"
+}
