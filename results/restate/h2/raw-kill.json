@@ -1,0 +1,35 @@
+{
+  "invocation_id": "inv_19DxDVmD7YP91LM8nr27p9V40gM3vI7P1x",
+  "done": true,
+  "recover_s": 7.996,
+  "before_kill": [
+    {
+      "t": 1798628313.7360098,
+      "phase": "side",
+      "value": "k",
+      "pid": 4109
+    }
+  ],
+  "after": [
+    {
+      "t": 1798628313.7360098,
+      "phase": "side",
+      "value": "k",
+      "pid": 4109
+    },
+    {
+      "t": 1798628313.9479065,
+      "phase": "side",
+      "value": "k",
+      "pid": 4119
+    },
+    {
+      "t": 1798628321.7401934,
+      "phase": "done",
+      "value": "k",
+      "pid": 4119
+    }
+  ],
+  "run_or_side_count": 2,
+  "after_count": 0
+}

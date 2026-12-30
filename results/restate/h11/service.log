@@ -1,0 +1,402 @@
+INFO:     Started server process [3866]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33618 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:33626 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33626 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33636 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33652 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33652 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33668 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33668 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33680 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('first attempt')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: first attempt
+
+Related command: run [attempt]
+INFO:     127.0.0.1:33680 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33680 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33688 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:33688 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:33688 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:33688 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:33700 - "POST /invoke/Bench/terminal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33706 - "POST /invoke/Bench/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33706 - "POST /invoke/Bench/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51940 - "POST /invoke/Bench/delayedHit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51948 - "POST /invoke/Counter/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51948 - "POST /invoke/Counter/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51964 - "POST /invoke/Bench/hold HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51964 - "POST /invoke/Bench/hold HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33706 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51940 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51978 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51980 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51992 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52008 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52020 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52028 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52034 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52046 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52056 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52080 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52084 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52098 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52110 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52122 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52132 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52142 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52158 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51948 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51982 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52162 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52172 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51964 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52064 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52024 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52188 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52200 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52202 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52222 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52216 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52228 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52238 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52252 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52268 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52272 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52276 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52288 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52302 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52310 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52316 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52318 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52322 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52330 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52346 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52358 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52364 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52380 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52396 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52412 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52418 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52430 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52434 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52446 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52462 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52478 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52500 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52512 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52516 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52518 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52530 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52542 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52554 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52564 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52580 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52582 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52594 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52600 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52604 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52618 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52638 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52640 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52654 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52658 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52672 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52686 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52162 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52162 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     Started server process [3883]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52728 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52744 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52744 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35560 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35564 - "POST /invoke/Bench/rawKill HTTP/1.1" 200 OK
+INFO:     Started server process [3894]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35592 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:35596 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35596 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35612 - "POST /invoke/Bench/rawKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35620 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46988 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46988 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46988 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Started server process [4275]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48466 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:48472 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48472 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48486 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48488 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48488 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48498 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48498 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48506 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48506 - "POST /invoke/Bench/record HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48510 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('first attempt')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: first attempt
+
+Related command: run [attempt]
+INFO:     127.0.0.1:48510 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48510 - "POST /invoke/Bench/failOnce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48520 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:48520 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:48520 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:48520 - "POST /invoke/Bench/alwaysFail HTTP/1.1" 200 OK
+Exception in do_progress
+Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/vm.py", line 257, in do_progress
+    result = self.vm.do_progress(_unresolved_future_to_pyo3(unresolved_future))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+restate_sdk_python_core.VMException: (500) RuntimeError('always')
+Stacktrace: Traceback (most recent call last):
+  File "/tmp/restate-venv/lib/python3.12/site-packages/restate/server_context.py", line 919, in create_run_coroutine
+    action_result = typing.cast(T, await action_result_future)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: always
+
+Related command: run [boom]
+INFO:     127.0.0.1:48530 - "POST /invoke/Bench/terminal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48544 - "POST /invoke/Bench/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48544 - "POST /invoke/Bench/block HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52616 - "POST /invoke/Bench/delayedHit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52628 - "POST /invoke/Counter/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52628 - "POST /invoke/Counter/add HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "POST /invoke/Bench/hold HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "POST /invoke/Bench/hold HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52642 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52636 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52616 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52628 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48544 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52650 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52652 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52632 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52656 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52664 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52672 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52686 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52692 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52664 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52702 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52636 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52652 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52656 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52650 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52746 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52714 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52716 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52722 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52756 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52762 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52778 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52786 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52792 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52808 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52824 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52828 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52836 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52852 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52856 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52872 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52886 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52900 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52918 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52930 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52940 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52954 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52970 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52972 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52988 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52994 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52996 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53010 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53016 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53030 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53036 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53076 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53080 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53084 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53092 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53096 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53110 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53126 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53134 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53136 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53142 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53154 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53156 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53166 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53178 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53184 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53198 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53206 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53228 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53232 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53234 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53242 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53258 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53272 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53286 - "POST /invoke/Bench/ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52852 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52852 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     Started server process [4291]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53344 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53348 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53348 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35008 - "POST /invoke/Bench/journaledKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35020 - "POST /invoke/Bench/rawKill HTTP/1.1" 200 OK
+INFO:     Started server process [4301]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35054 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:35066 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35066 - "GET /discover HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33666 - "POST /invoke/Bench/rawKill HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33682 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48998 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48998 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48222 - "POST /invoke/ShortTimeout/longBlock HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)

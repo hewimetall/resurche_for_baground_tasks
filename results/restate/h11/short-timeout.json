@@ -1,0 +1,65 @@
+{
+  "protocol": "h11",
+  "invocation_id": "inv_14mwn8OheTz248KLv75C1Dut1f1hjfwvXQ",
+  "inactivity_timeout_s": 3,
+  "abort_timeout_s": 3,
+  "block_s": 8,
+  "max_attempts": 4,
+  "on_max_attempts": "kill",
+  "status": {
+    "status": "completed",
+    "completion_result": "failure"
+  },
+  "starts": 4,
+  "ends": 4,
+  "log": [
+    {
+      "t": 1798628432.3514738,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628440.3518362,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628440.4185266,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628448.4188108,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628448.5306137,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628456.5309348,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628456.771574,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 4357
+    },
+    {
+      "t": 1798628464.771887,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 4357
+    }
+  ]
+}

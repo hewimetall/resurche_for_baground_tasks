@@ -1,0 +1,307 @@
+{
+  "server": "self-hosted restate-server",
+  "run_id": "1798628294",
+  "serve": "h2",
+  "ingress": "http://127.0.0.1:8080",
+  "admin": "http://127.0.0.1:9070",
+  "deployments": " DEPLOYMENT ID               ENDPOINT\n dp_1170aQsHcqYaNKMj012tzMZ  http://127.0.0.1:9080/ (HTTP 2)\n   └ services Bench@1, Counter@1, ShortTimeout@1\n",
+  "smoke": {
+    "ok": true,
+    "result": "pong:a",
+    "elapsed_ms": 147.8
+  },
+  "idempotency": {
+    "idempotency_key": "k1-h2-1798628294",
+    "keyed_results": [
+      "same",
+      "same"
+    ],
+    "keyed_writes": 1,
+    "plain_results": [
+      "other",
+      "other"
+    ],
+    "plain_writes": 2
+  },
+  "retry": {
+    "result": "ok:2",
+    "attempts": 2,
+    "elapsed_ms": 90.7,
+    "pids": [
+      4093,
+      4093
+    ]
+  },
+  "exhausted": {
+    "error": "HttpError: HTTP 500: Internal Server Error",
+    "attempts": 4,
+    "elapsed_ms": 451.3
+  },
+  "terminal": {
+    "error": "HttpError: HTTP 400: Bad Request",
+    "attempts": 1,
+    "elapsed_ms": 425.9
+  },
+  "block": {
+    "result": "blocked",
+    "starts": 1,
+    "ends": 1,
+    "elapsed_ms": 4031.0
+  },
+  "delay": {
+    "invocation_id": "inv_1flosn8j7MYK7o9dfuxuL5ZLVNixk1vyHp",
+    "hits": 1,
+    "delay_s": 2.696
+  },
+  "sdk_delay": {
+    "sdk_error": "HttpError: HTTP 400: Bad Request",
+    "sdk_invocation_id": null,
+    "raw_ms_status": 400,
+    "raw_ms_body": {
+      "code": 400,
+      "message": "bad delay query parameter, must be a ISO8601 duration: failed to parse input in the \"friendly\" duration format: expected to find unit designator suffix (e.g., `years` or `secs`) after parsing integer",
+      "source": "ingress"
+    }
+  },
+  "vo": {
+    "results": [
+      1,
+      2
+    ],
+    "overlap": false,
+    "rows": [
+      {
+        "t": 1798628303.514828,
+        "key": "acct-h2-1798628294",
+        "delta": 1,
+        "started": 1798628303.114083,
+        "ended": 1798628303.5147984,
+        "n": 1,
+        "pid": 4093
+      },
+      {
+        "t": 1798628303.920655,
+        "key": "acct-h2-1798628294",
+        "delta": 1,
+        "started": 1798628303.5199142,
+        "ended": 1798628303.9206164,
+        "n": 2,
+        "pid": 4093
+      }
+    ],
+    "elapsed_ms": 852.0
+  },
+  "cancel": {
+    "invocation_id": "inv_13LynZAjABYN0LmSCEj5noPRXDOmMTe8Eb",
+    "cancel_http": 202,
+    "elapsed_s": 0.04,
+    "status": {
+      "status": "completed",
+      "completion_result": "failure"
+    },
+    "hold_log": [
+      {
+        "t": 1798628303.9506412,
+        "phase": "start",
+        "seconds": 20,
+        "pid": 4093
+      }
+    ]
+  },
+  "burst": {
+    "n": 80,
+    "span_s": 1.5,
+    "per_s": 53.33,
+    "p50_ms": 808.7,
+    "p95_ms": 1381.9,
+    "mean_ms": 792.5
+  },
+  "metrics": {
+    "bytes": 459542,
+    "metric_names": 327,
+    "has_ingress": true,
+    "sample": [
+      "restate_bifrost_replicatedloglet_enqueued_records_bytes_total",
+      "restate_bifrost_replicatedloglet_enqueued_records_total",
+      "restate_bifrost_replicatedloglet_read_record_cache_filtered_total",
+      "restate_bifrost_replicatedloglet_read_record_cache_hit_total",
+      "restate_bifrost_replicatedloglet_read_record_total",
+      "restate_bifrost_sequencer_append_duration_seconds",
+      "restate_bifrost_sequencer_append_duration_seconds_count",
+      "restate_bifrost_sequencer_append_duration_seconds_sum",
+      "restate_bifrost_sequencer_append_wave_duration_seconds",
+      "restate_bifrost_sequencer_append_wave_duration_seconds_count",
+      "restate_bifrost_sequencer_append_wave_duration_seconds_sum",
+      "restate_bifrost_sequencer_append_waves"
+    ]
+  },
+  "sql": {
+    "services": {
+      "rows": [
+        {
+          "name": "Counter"
+        },
+        {
+          "name": "Bench"
+        },
+        {
+          "name": "ShortTimeout"
+        }
+      ]
+    },
+    "invocations": {
+      "rows": [
+        {
+          "n": 92
+        }
+      ]
+    }
+  },
+  "journaled_kill": {
+    "invocation_id": "inv_1lSUYAx7b5JP2DDYaShL4ZPZbBqi2hGX1f",
+    "done": true,
+    "recover_s": 8.006,
+    "before_kill": [
+      {
+        "t": 1798628305.6579044,
+        "phase": "run",
+        "value": "k",
+        "pid": 4093
+      },
+      {
+        "t": 1798628305.6591964,
+        "phase": "after",
+        "value": "k",
+        "pid": 4093
+      }
+    ],
+    "after": [
+      {
+        "t": 1798628305.6579044,
+        "phase": "run",
+        "value": "k",
+        "pid": 4093
+      },
+      {
+        "t": 1798628305.6591964,
+        "phase": "after",
+        "value": "k",
+        "pid": 4093
+      },
+      {
+        "t": 1798628306.1022284,
+        "phase": "after",
+        "value": "k",
+        "pid": 4109
+      },
+      {
+        "t": 1798628313.662382,
+        "phase": "done",
+        "value": "k",
+        "pid": 4109
+      }
+    ],
+    "run_or_side_count": 1,
+    "after_count": 2
+  },
+  "raw_kill": {
+    "invocation_id": "inv_19DxDVmD7YP91LM8nr27p9V40gM3vI7P1x",
+    "done": true,
+    "recover_s": 7.996,
+    "before_kill": [
+      {
+        "t": 1798628313.7360098,
+        "phase": "side",
+        "value": "k",
+        "pid": 4109
+      }
+    ],
+    "after": [
+      {
+        "t": 1798628313.7360098,
+        "phase": "side",
+        "value": "k",
+        "pid": 4109
+      },
+      {
+        "t": 1798628313.9479065,
+        "phase": "side",
+        "value": "k",
+        "pid": 4119
+      },
+      {
+        "t": 1798628321.7401934,
+        "phase": "done",
+        "value": "k",
+        "pid": 4119
+      }
+    ],
+    "run_or_side_count": 2,
+    "after_count": 0
+  },
+  "short_timeout": {
+    "protocol": "h2",
+    "invocation_id": "inv_1h8sDYanbUgU3Poa1dj72ifNMXjdaZiGdc",
+    "inactivity_timeout_s": 3,
+    "abort_timeout_s": 3,
+    "block_s": 8,
+    "max_attempts": 4,
+    "on_max_attempts": "kill",
+    "status": {
+      "status": "completed",
+      "completion_result": "failure"
+    },
+    "starts": 4,
+    "ends": 4,
+    "log": [
+      {
+        "t": 1798628473.405646,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628481.4061356,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628481.4755647,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628489.475938,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628489.5847802,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628497.5851424,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628497.8336756,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 4660
+      },
+      {
+        "t": 1798628505.8340344,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 4660
+      }
+    ]
+  }
+}

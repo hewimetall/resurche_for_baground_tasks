@@ -1,0 +1,47 @@
+{
+  "invocation_id": "inv_17NA62Wi7KTi16QZYtHK6vSRv5WAKCb7qL",
+  "done": true,
+  "recover_s": 7.994,
+  "before_kill": [
+    {
+      "t": 1798628365.593342,
+      "phase": "run",
+      "value": "k",
+      "pid": 4275
+    },
+    {
+      "t": 1798628365.595877,
+      "phase": "after",
+      "value": "k",
+      "pid": 4275
+    }
+  ],
+  "after": [
+    {
+      "t": 1798628365.593342,
+      "phase": "run",
+      "value": "k",
+      "pid": 4275
+    },
+    {
+      "t": 1798628365.595877,
+      "phase": "after",
+      "value": "k",
+      "pid": 4275
+    },
+    {
+      "t": 1798628373.600994,
+      "phase": "after",
+      "value": "k",
+      "pid": 4291
+    },
+    {
+      "t": 1798628373.6013098,
+      "phase": "done",
+      "value": "k",
+      "pid": 4291
+    }
+  ],
+  "run_or_side_count": 1,
+  "after_count": 2
+}

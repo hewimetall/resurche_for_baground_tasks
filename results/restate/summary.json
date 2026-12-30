@@ -1,0 +1,304 @@
+{
+  "server": "local restate-server, not Restate Cloud",
+  "ingress": "http://127.0.0.1:8080",
+  "admin": "http://127.0.0.1:9070",
+  "smoke": {
+    "ok": true,
+    "result": "pong:a",
+    "elapsed_ms": 135.5
+  },
+  "idempotency": {
+    "keyed_results": [
+      "same",
+      "same"
+    ],
+    "keyed_writes": 1,
+    "plain_results": [
+      "other",
+      "other"
+    ],
+    "plain_writes": 2
+  },
+  "retry": {
+    "result": "ok:2",
+    "attempts": 2,
+    "elapsed_ms": 84.5,
+    "pids": [
+      3234,
+      3234
+    ]
+  },
+  "exhausted": {
+    "error": "HttpError: HTTP 500: Internal Server Error",
+    "attempts": 4,
+    "elapsed_ms": 460.1
+  },
+  "terminal": {
+    "error": "HttpError: HTTP 400: Bad Request",
+    "attempts": 1,
+    "elapsed_ms": 423.6
+  },
+  "block": {
+    "result": "blocked",
+    "starts": 1,
+    "ends": 1,
+    "elapsed_ms": 4028.8
+  },
+  "delay": {
+    "invocation_id": "inv_1k7hOLdHuGCV0eovdIuW8m4ZTw7OgSUnN2",
+    "hits": 1,
+    "delay_s": 2.827
+  },
+  "sdk_delay": {
+    "sdk_error": "HttpError: HTTP 400: Bad Request",
+    "sdk_invocation_id": null,
+    "raw_ms_status": 400,
+    "raw_ms_body": {
+      "code": 400,
+      "message": "bad delay query parameter, must be a ISO8601 duration: failed to parse input in the \"friendly\" duration format: expected to find unit designator suffix (e.g., `years` or `secs`) after parsing integer",
+      "source": "ingress"
+    }
+  },
+  "vo": {
+    "results": [
+      1,
+      2
+    ],
+    "overlap": false,
+    "rows": [
+      {
+        "t": 1798625552.5340881,
+        "key": "acct",
+        "delta": 1,
+        "started": 1798625552.1336694,
+        "ended": 1798625552.534056,
+        "n": 1,
+        "pid": 3234
+      },
+      {
+        "t": 1798625552.9387093,
+        "key": "acct",
+        "delta": 1,
+        "started": 1798625552.5379615,
+        "ended": 1798625552.9386742,
+        "n": 2,
+        "pid": 3234
+      }
+    ],
+    "elapsed_ms": 850.3
+  },
+  "cancel": {
+    "invocation_id": "inv_12xLY43gNZ2x5WZActKKaC6giwzwq50fWb",
+    "cancel_http": 202,
+    "elapsed_s": 0.04,
+    "status": {
+      "status": "completed",
+      "completion_result": "failure"
+    },
+    "hold_log": [
+      {
+        "t": 1798625552.9658523,
+        "phase": "start",
+        "seconds": 20,
+        "pid": 3234
+      }
+    ]
+  },
+  "burst": {
+    "n": 80,
+    "span_s": 1.507,
+    "per_s": 53.07,
+    "p50_ms": 817.3,
+    "p95_ms": 1353.3,
+    "mean_ms": 799.5
+  },
+  "metrics": {
+    "bytes": 462670,
+    "metric_names": 327,
+    "has_ingress": true,
+    "sample": [
+      "restate_bifrost_replicatedloglet_enqueued_records_bytes_total",
+      "restate_bifrost_replicatedloglet_enqueued_records_total",
+      "restate_bifrost_replicatedloglet_read_record_cache_filtered_total",
+      "restate_bifrost_replicatedloglet_read_record_cache_hit_total",
+      "restate_bifrost_replicatedloglet_read_record_total",
+      "restate_bifrost_sequencer_append_duration_seconds",
+      "restate_bifrost_sequencer_append_duration_seconds_count",
+      "restate_bifrost_sequencer_append_duration_seconds_sum",
+      "restate_bifrost_sequencer_append_wave_duration_seconds",
+      "restate_bifrost_sequencer_append_wave_duration_seconds_count",
+      "restate_bifrost_sequencer_append_wave_duration_seconds_sum",
+      "restate_bifrost_sequencer_append_waves"
+    ]
+  },
+  "sql": {
+    "services": {
+      "rows": [
+        {
+          "name": "Counter"
+        },
+        {
+          "name": "Bench"
+        },
+        {
+          "name": "ShortTimeout"
+        }
+      ]
+    },
+    "invocations": {
+      "rows": [
+        {
+          "n": 92
+        }
+      ]
+    }
+  },
+  "journaled_kill": {
+    "invocation_id": "inv_1l7dQUbGxUW24Tksmf7HY6uZve7uoDnDFu",
+    "done": true,
+    "recover_s": 8.012,
+    "before_kill": [
+      {
+        "t": 1798625554.67941,
+        "phase": "run",
+        "value": "k",
+        "pid": 3234
+      },
+      {
+        "t": 1798625554.6805043,
+        "phase": "after",
+        "value": "k",
+        "pid": 3234
+      }
+    ],
+    "after": [
+      {
+        "t": 1798625554.67941,
+        "phase": "run",
+        "value": "k",
+        "pid": 3234
+      },
+      {
+        "t": 1798625554.6805043,
+        "phase": "after",
+        "value": "k",
+        "pid": 3234
+      },
+      {
+        "t": 1798625555.1277673,
+        "phase": "after",
+        "value": "k",
+        "pid": 3244
+      },
+      {
+        "t": 1798625562.6832645,
+        "phase": "done",
+        "value": "k",
+        "pid": 3244
+      }
+    ],
+    "run_or_side_count": 1,
+    "after_count": 2
+  },
+  "raw_kill": {
+    "invocation_id": "inv_11x97sOPx9FI7q4a5MkDO5nF4af77LzLFU",
+    "done": true,
+    "recover_s": 8.003,
+    "before_kill": [
+      {
+        "t": 1798625562.7632427,
+        "phase": "side",
+        "value": "k",
+        "pid": 3244
+      }
+    ],
+    "after": [
+      {
+        "t": 1798625562.7632427,
+        "phase": "side",
+        "value": "k",
+        "pid": 3244
+      },
+      {
+        "t": 1798625563.1756046,
+        "phase": "side",
+        "value": "k",
+        "pid": 3254
+      },
+      {
+        "t": 1798625570.7665658,
+        "phase": "done",
+        "value": "k",
+        "pid": 3254
+      }
+    ],
+    "run_or_side_count": 2,
+    "after_count": 0
+  },
+  "short_timeout": {
+    "invocation_id": "inv_1lPEh8zmmWO74cS7xy059F22hgyN9vtywa",
+    "inactivity_timeout_s": 3,
+    "abort_timeout_s": 3,
+    "block_s": 8,
+    "max_attempts": 4,
+    "on_max_attempts": "kill",
+    "status": {
+      "status": "completed",
+      "completion_result": "failure"
+    },
+    "starts": 4,
+    "ends": 4,
+    "note": "Each attempt ran the full 8 s block. The 3 s inactivity timeout did not interrupt time.sleep. After four attempts the invocation completed as failure.",
+    "log": [
+      {
+        "t": 1798625619.4957037,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625627.496056,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625627.5561812,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625635.5565355,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625635.6651328,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625643.6654792,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625643.9236286,
+        "phase": "start",
+        "seconds": 8,
+        "pid": 3310
+      },
+      {
+        "t": 1798625651.9239504,
+        "phase": "end",
+        "seconds": 8,
+        "pid": 3310
+      }
+    ]
+  },
+  "short_timeout_note": "summary uses the clean rerun that waited until completion; the first pass stopped the service while the fourth attempt was still sleeping"
+}

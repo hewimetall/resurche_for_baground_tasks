@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "restate_server": "1.8.2",
+  "restate_cli": "1.8.2",
+  "restate_sdk": "1.6.0",
+  "python": "3.12.3",
+  "hypercorn": "0.18.0",
+  "cloud_account": false,
+  "note": "Runtime measured on a local restate-server. Restate Cloud itself was not signed up."
+}

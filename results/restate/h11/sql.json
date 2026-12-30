@@ -1,0 +1,22 @@
+{
+  "services": {
+    "rows": [
+      {
+        "name": "Bench"
+      },
+      {
+        "name": "Counter"
+      },
+      {
+        "name": "ShortTimeout"
+      }
+    ]
+  },
+  "invocations": {
+    "rows": [
+      {
+        "n": 92
+      }
+    ]
+  }
+}

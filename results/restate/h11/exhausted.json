@@ -1,0 +1,5 @@
+{
+  "error": "HttpError: HTTP 500: Internal Server Error",
+  "attempts": 4,
+  "elapsed_ms": 469.2
+}

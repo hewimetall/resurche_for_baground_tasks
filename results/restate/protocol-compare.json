@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-30",
+  "server": "restate-server 1.8.2, self-hosted, fresh data dir per protocol",
+  "sdk": "restate-sdk 1.6.0",
+  "h2": {
+    "app_server": "hypercorn 0.18.0",
+    "transport": "HTTP/2.0",
+    "protocol_style": "Bidirectional Stream",
+    "deployment": "dp_102C9r412iUESmOw7NoxHKp"
+  },
+  "h11": {
+    "app_server": "uvicorn 0.34.0",
+    "transport": "HTTP/1.1",
+    "protocol_style": "Request/Response",
+    "register_flag": "--use-http1.1",
+    "deployment": "dp_15wWazkwGtJp4FZyEdyDEl3"
+  },
+  "same": [
+    "idempotency key",
+    "retry",
+    "terminal error",
+    "virtual object exclusivity",
+    "ctx.run survives SIGKILL",
+    "side effect outside ctx.run repeats after SIGKILL",
+    "8s ctx.run with 3s+3s timeouts runs four times and fails"
+  ],
+  "different": {
+    "cancel_hold_starts": {"h2": 1, "h11": 2},
+    "journaled_kill_replay": {
+      "h2": "second after 0.443 s after the first after, then sleep continued 7.560 s",
+      "h11": "second after and done 8.005 s after the first after"
+    }
+  }
+}

@@ -50,6 +50,8 @@ reference/long-control
 reference/stress-burst
 reference/ambiguous-redis
 reference/skills
+reference/restate-cloud
+reference/restate-self-hosted
 ```
 
 ```{toctree}
@@ -65,6 +67,8 @@ explanation/taskiq
 explanation/dramatiq-1.18
 explanation/cpython
 explanation/out-of-scope
+explanation/restate-cloud
+explanation/restate-self-hosted
 ```
 
 ```{toctree}

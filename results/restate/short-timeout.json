@@ -1,0 +1,65 @@
+{
+  "invocation_id": "inv_1lPEh8zmmWO74cS7xy059F22hgyN9vtywa",
+  "inactivity_timeout_s": 3,
+  "abort_timeout_s": 3,
+  "block_s": 8,
+  "max_attempts": 4,
+  "on_max_attempts": "kill",
+  "status": {
+    "status": "completed",
+    "completion_result": "failure"
+  },
+  "starts": 4,
+  "ends": 4,
+  "note": "Each attempt ran the full 8 s block. The 3 s inactivity timeout did not interrupt time.sleep. After four attempts the invocation completed as failure.",
+  "log": [
+    {
+      "t": 1798625619.4957037,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625627.496056,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625627.5561812,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625635.5565355,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625635.6651328,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625643.6654792,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625643.9236286,
+      "phase": "start",
+      "seconds": 8,
+      "pid": 3310
+    },
+    {
+      "t": 1798625651.9239504,
+      "phase": "end",
+      "seconds": 8,
+      "pid": 3310
+    }
+  ]
+}
